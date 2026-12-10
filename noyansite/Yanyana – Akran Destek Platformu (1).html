@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yanyana – Akran Destek Platformu</title>
+<style>
+:root{--bg:#fff8f0;--surf:#fff;--ink:#2b2a33;--mute:#706c7a;--line:#f0e4d6;--acc:#14a098;--acc2:#e0f6f3;--c1:#ff8a65;--c2:#9b8ce8;--c3:#f5b82e;--c4:#4fb3f0;--c5:#6cc48b;--c6:#f07aa8;--warn:#fff0d6;--warnink:#7a4b00;--hero:linear-gradient(120deg,#ffe9d2,#e3f6f1 55%,#ebe5ff);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1820;--surf:#242230;--ink:#f1eef7;--mute:#a8a3b5;--line:#35324a;--acc:#4fd1c5;--acc2:#1f3a3a;--warn:#3a2f1c;--warnink:#f1c987;--hero:linear-gradient(120deg,#33283a,#1f3338 55%,#2b2742);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1820;--surf:#242230;--ink:#f1eef7;--mute:#a8a3b5;--line:#35324a;--acc:#4fd1c5;--acc2:#1f3a3a;--warn:#3a2f1c;--warnink:#f1c987;--hero:linear-gradient(120deg,#33283a,#1f3338 55%,#2b2742);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surf);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c4),var(--c2)) 1}
+.bar{max-width:920px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;color:var(--acc)}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav button{background:none;border:0;color:var(--mute);padding:8px 13px;border-radius:99px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--acc);color:#fff;font-weight:600}
+.online{font-size:13px;color:var(--mute)}.online:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3bb273;margin-right:6px}
+main{max-width:920px;margin:auto;padding:16px}
+.hero{background:var(--hero);border-radius:20px;padding:20px;margin-bottom:14px}.hero h1{font-size:23px;margin:0 0 4px}.hero p{margin:0;color:var(--mute)}
+.note{background:var(--warn);color:var(--warnink);padding:10px 14px;border-radius:12px;font-size:14px;margin-bottom:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--cc,var(--acc));border-radius:16px;padding:16px;margin-bottom:12px}
+.card.plain{border-left-width:1px}
+h2,h3{margin:0 0 8px;line-height:1.25}h2{font-size:20px}h3{font-size:17px}
+.meta{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;color:#fff;background:var(--cc,var(--acc));font-size:12px;padding:2px 10px;border-radius:99px;margin-right:6px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 12px}
+label{font-size:14px;font-weight:600}
+button.p{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:var(--surf);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:5px 13px;font:inherit;font-size:14px;cursor:pointer}
+button.g.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{margin:0}.row input{flex:1;min-width:160px}.row select{width:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin-bottom:10px}.chk input{width:18px;height:18px;flex:none;padding:0;margin:3px 0 0;accent-color:var(--acc)}
+.consent{background:var(--acc2);border:2px solid var(--acc);border-radius:16px;padding:16px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cm{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:10px 0}
+.body{white-space:pre-wrap;word-wrap:break-word}
+.chartbox{overflow-x:auto}svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+
+.auth{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.12);background:var(--surf);margin-top:8px}
+.aside{background:linear-gradient(150deg,#ff8a65,#9b8ce8 60%,#4fb3f0);color:#fff;padding:36px}.aside ul{padding-left:18px;line-height:2}
+.form{padding:36px}.form h2{font-size:24px}.tabs{display:flex;gap:6px;margin-bottom:18px}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:-6px 0 12px}.meter i{display:block;height:100%;transition:width .2s}
+.err{color:#d6455d;font-size:14px;margin:-6px 0 10px}
+.big{background:linear-gradient(135deg,#ff8a65,#f5b82e 35%,#6cc48b 65%,#4fb3f0);color:#fff;border-radius:24px;padding:34px 24px;margin-bottom:16px;position:relative;overflow:hidden}
+.big:after{content:"🤝";position:absolute;right:16px;top:-6px;font-size:110px;opacity:.25}.big h1{font-size:30px;margin:0 0 6px}.big p{margin:0 0 16px;max-width:520px}
+.big button{background:#fff;color:#222;border:0;border-radius:99px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;margin-right:8px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:30px;color:var(--cc)}
+.tile{border-radius:16px;padding:16px;color:#fff;background:var(--cc);cursor:pointer;font-weight:700;text-align:center}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.opt{padding:10px 18px;font-size:15px}.bk{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+@media(max-width:700px){.auth{grid-template-columns:1fr}.aside{padding:22px}.form{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="logo" id="lg"></span><nav id="nav"></nav><span class="bdg" id="badge" style="font-weight:700;color:var(--acc)"></span><button class="g" id="out" style="display:none" onclick="S.authed=false;S.uid=S.cid;S.profile=null;render()">Çıkış</button><span class="online" id="online">çevrimiçi</span></div></header>
+<main id="main"></main>
+<script>
+const CATS={"DEHB":"--c1","Anksiyete":"--c2","Sınav & Ders":"--c3","Ebeveyn Deneyimi":"--c6","Uyku & Günlük Yaşam":"--c4","Genel":"--c5"};
+const PAL=["#ff8a65","#9b8ce8","#f5b82e","#4fb3f0","#6cc48b","#f07aa8","#14a098"];
+const S={tab:"home",cat:"Tümü",sort:"new",open:null,q:"",mode:"post",author:null,posts:[],comments:[],likes:[],profiles:[],studies:[],surveys:[],svView:null,ans:{},sf:"all",svTab:"ans",responses:[],sv:null,auth:undefined,accts:[],cid:"demo",authed:false,approvals:[],requests:[],study:null,ctype:"bar",profile:null,uid:"demo",user:null,admin:false,db:null,demo:false,loaded:false};
+const $=s=>document.querySelector(s);
+function h(t,a={},...k){if(a===null||typeof a!=="object"||a.nodeType||Array.isArray(a)){k.unshift(a);a={}}const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(v==null)continue;if(x==="class")e.className=v;else if(x.startsWith("on"))e[x]=v;else e.setAttribute(x,v)}for(const c of k.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+function ago(t){const d=(Date.now()-t)/1000;if(d<60)return"az önce";if(d<3600)return Math.floor(d/60)+" dk önce";if(d<86400)return Math.floor(d/3600)+" sa önce";return Math.floor(d/86400)+" gün önce"}
+const cv=c=>"var("+(CATS[c]||"--acc")+")";
+
+function refresh(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&$("#main").contains(a)&&a.type!=="search")return;if(S.authed&&S.tab==="surveys"&&S.svView==="new")return;render()}
+async function init(){
+  refresh();
+  try{S.user=await claude.use("user");if(S.user){S.uid=S.cid=await S.user.id();S.admin=!!(await S.user.canEdit())}}catch(e){}
+  try{S.db=await claude.use("db")}catch(e){}
+  try{const r=await claude.use("room");if(r){const upd=()=>{const ids=new Set(r.peers().map(x=>x.by||x.peer));ids.add("me");$("#online").textContent="çevrimiçi: "+ids.size};r.onPeers(upd);await r.presence({here:true});upd()}}catch(e){}
+  if(S.db){
+    try{const q=await S.db.collection("data/users/"+S.cid).get();q.docs.forEach(d=>{if(String(d.id).startsWith("acct_"))S.accts.push(d.data())})}catch(e){}
+    try{const a=await S.db.doc("data/users/"+S.cid+"/auth").get();if(a.exists&&!S.accts.some(x=>x.username===a.data().username))S.accts.unshift({...a.data(),aid:S.cid})}catch(e){}
+  }
+  S.auth=null;
+  refresh();
+  if(!S.db){S.demo=true;S.loaded=true;S.posts=[];S.profiles=[];S.studies=[];return refresh()}
+  const t=setTimeout(()=>{S.loaded=true;refresh()},10000);
+  const sub=(path,fn,q)=>(q||S.db.collection(path)).onSnapshot(s=>{fn(s.docs.map(d=>({id:d.id,...d.data()})));refresh()},()=>{});
+  S.db.collection("posts").orderBy("ts","desc").limit(300).onSnapshot(s=>{clearTimeout(t);S.posts=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded=true;refresh()},()=>{S.loaded=true;refresh()});
+  sub("comments",x=>S.comments=x,S.db.collection("comments").orderBy("ts","asc").limit(800));
+  sub("likes",x=>S.likes=x,S.db.collection("likes").limit(3000));
+  sub("profiles",x=>{S.profiles=x;S.profile=x.find(p=>p.id===S.uid)||null});
+  sub("approvals",x=>S.approvals=x);
+  sub("requests",x=>S.requests=x);
+  sub("surveys",x=>S.surveys=x,S.db.collection("surveys").orderBy("ts","desc").limit(100));
+  sub("responses",x=>S.responses=x,S.db.collection("responses").limit(5000));
+  sub("studies",x=>S.studies=x,S.db.collection("studies").orderBy("ts","desc").limit(100));
+}
+
+
+const PRIV=["Üniversite temsilcisi","Yönetici"];
+const approved=id=>S.approvals.some(a=>a.id===id);
+function badge(){if(S.admin)return"🛡️ Yönetici profili";if(!S.profile)return"";const r=S.profile.role;if(PRIV.includes(r))return approved(S.uid)?(r==="Yönetici"?"🛡️ Yönetici profili":"🏛️ Üniversite profili"):"⏳ Onay bekliyor";return{"Ebeveyn":"👪 Ebeveyn profili","Akademisyen / araştırmacı":"🎓 Araştırmacı profili"}[r]||"🌱 Öğrenci/Birey profili"}
+function render(){
+  if(!S.authed)return vAuth();
+  const ae=document.activeElement;if(ae&&ae.type==="search"&&window.__fill){window.__fill();return}
+  window.__fill=null;$("#out").style.display="";$("#online").style.display="";
+  const n=$("#nav");n.replaceChildren();
+  [["home","Ana sayfa"],["feed","Akış"],["surveys","Anketler"],["new","Paylaş"],["research","Araştırma"],["profile","Profilim"]].forEach(([k,l])=>n.append(h("button",{class:S.tab===k?"on":"",onclick:()=>{S.tab=k;S.open=null;S.sv=null;S.svView=null;render()}},l)));
+  $("#badge").textContent=badge();
+  const m=$("#main");m.replaceChildren();
+  m.append(h("div",{class:"note"},"Bu platform profesyonel tıbbi destek yerine geçmez. Kendinize zarar verme düşüncesi ya da acil bir durum varsa lütfen hemen 112’yi arayın."));
+  if(S.demo)m.append(h("div",{class:"note"},"Önizleme modu: veri kaydı yalnızca yayınlanan sürümde çalışır."));
+  ({home:vHome,surveys:vSurveys,feed:vFeed,new:vNew,research:vResearch,profile:vProfile})[S.tab](m);
+}
+function needProfile(m){if(S.profile)return false;m.append(h("div",{class:"card"},h("h2","Önce profilini oluştur"),h("p","Paylaşım yapmak ve yorum yazmak için profil gerekiyor."),h("button",{class:"p",onclick:()=>{S.tab="profile";render()}},"Profil oluştur")));return true}
+
+/* ---------- Akış + arama ---------- */
+function vFeed(m){
+  if(S.open){const p=S.posts.find(x=>x.id===S.open);if(p)return vPost(m,p)}
+  const inp=h("input",{type:"search",placeholder:S.mode==="post"?"Gönderilerde ara…":"Hesap ara (takma ad, şehir, rol)…",value:S.q});
+  const sel=h("select",{onchange:e=>{S.mode=e.target.value;S.q="";render()}},h("option",{value:"post",selected:S.mode==="post"?"":null},"Gönderi"),h("option",{value:"acc",selected:S.mode==="acc"?"":null},"Hesap"));
+  const res=h("div");
+  const fill=()=>{res.replaceChildren();S.mode==="acc"?accList(res):postList(res)};
+  inp.oninput=()=>{S.q=inp.value;S.author=null;fill()};window.__fill=fill;
+  m.append(h("div",{class:"row",style:"margin-bottom:12px"},inp,sel));
+  if(S.mode==="post")m.append(h("div",{class:"chips"},["Tümü",...Object.keys(CATS)].map(c=>h("button",{class:"g"+(S.cat===c?" on":""),onclick:()=>{S.cat=c;render()}},c)),h("button",{class:"g"+(S.sort==="top"?" on":""),onclick:()=>{S.sort=S.sort==="top"?"new":"top";render()}},S.sort==="top"?"⭐ En beğenilen":"🕒 En yeni")));
+  m.append(res);fill();
+}
+function postList(m){
+  if(S.author)m.append(h("div",{class:"note"},S.author+" kişisinin gönderileri ",h("button",{class:"g",onclick:()=>{S.author=null;render()}},"Temizle")));
+  if(!S.loaded)return m.append(h("p",{class:"meta"},"Yükleniyor…"));
+  const q=S.q.trim().toLowerCase();
+  let l=S.posts.filter(p=>(S.cat==="Tümü"||p.cat===S.cat)&&(!S.author||p.author===S.author)&&(!q||((p.title||"")+" "+(p.body||"")+" "+p.cat+" "+(p.author||"")).toLowerCase().includes(q)));
+  const lk=p=>S.likes.filter(x=>x.postId===p.id).length;
+  if(S.sort==="top")l=[...l].sort((a,b)=>lk(b)-lk(a));
+  if(!l.length)return m.append(h("div",{class:"card"},q?"Aramanla eşleşen gönderi bulunamadı.":"Henüz paylaşım yok. İlk deneyimi sen paylaşabilirsin 🌱"));
+  l.forEach(p=>m.append(h("div",{class:"card",style:"--cc:"+cv(p.cat)},h("div",{class:"meta"},h("span",{class:"tag"},p.cat),p.author+" · "+ago(p.ts)),h("h3",{style:"margin-top:8px;cursor:pointer",onclick:()=>{S.open=p.id;render()}},p.title),h("p",{class:"body"},p.body.length>220?p.body.slice(0,220)+"…":p.body),h("div",{class:"meta"},"♥ "+lk(p)+"  ·  💬 "+S.comments.filter(c=>c.postId===p.id).length))));
+}
+function accList(m){
+  const q=S.q.trim().toLowerCase();
+  const l=S.profiles.filter(p=>p.searchable!==false&&(!q||((p.nick||"")+" "+(p.city||"")+" "+(p.role||"")+" "+(p.bio||"")+" "+(p.interests||"")).toLowerCase().includes(q)));
+  if(!l.length)return m.append(h("div",{class:"card"},"Eşleşen hesap bulunamadı."));
+  l.forEach(p=>m.append(h("div",{class:"card",style:"--cc:var(--c2)"},h("h3","👤 "+p.nick),h("div",{class:"meta"},[p.role,p.city].filter(Boolean).join(" · ")),p.bio?h("p",{class:"body"},p.bio):null,h("button",{class:"g",style:"margin-top:8px",onclick:()=>{S.mode="post";S.q="";S.author=p.nick;render()}},"Gönderilerini gör"))));
+}
+function vPost(m,p){
+  const mine=S.likes.find(x=>x.id===p.id+"_"+S.uid);
+  m.append(h("button",{class:"g",onclick:()=>{S.open=null;render()}},"← Akışa dön"));
+  m.append(h("div",{class:"card",style:"margin-top:12px;--cc:"+cv(p.cat)},h("div",{class:"meta"},h("span",{class:"tag"},p.cat),p.author+" · "+ago(p.ts)),h("h2",{style:"margin-top:8px"},p.title),h("p",{class:"body"},p.body),
+    h("div",{class:"row"},h("button",{class:"g"+(mine?" on":""),onclick:()=>{if(S.demo)return;if(!S.profile)return alert("Beğenmek için önce profil oluştur.");const r=S.db.doc("likes/"+p.id+"_"+S.uid);mine?r.delete():r.set({postId:p.id,uid:S.uid,ts:Date.now()})}},"♥ "+S.likes.filter(x=>x.postId===p.id).length),
+    (p.uid===S.uid&&!S.demo)?h("button",{class:"g",onclick:()=>{if(confirm("Bu paylaşım silinsin mi?")){S.db.doc("posts/"+p.id).delete();S.open=null}}},"Sil"):null)));
+  const cs=S.comments.filter(c=>c.postId===p.id);
+  const box=h("div",{class:"card plain"},h("h3","Yorumlar ("+cs.length+")"),...cs.map(c=>h("div",{class:"cm"},h("div",{class:"meta"},c.author+" · "+ago(c.ts)),h("div",{class:"body"},c.text))));
+  if(S.profile){const t=h("textarea",{rows:"3",placeholder:"Destekleyici bir yorum yaz…",maxlength:"1500"});box.append(t,h("button",{class:"p",onclick:()=>{const v=t.value.trim();if(!v)return;const c={postId:p.id,text:v,author:S.profile.nick,uid:S.uid,ts:Date.now()};if(S.demo){S.comments.push(c);render()}else S.db.collection("comments").add(c)}},"Yorum yap"))}else needProfile(box);
+  m.append(box);
+}
+function vNew(m){
+  if(needProfile(m))return;
+  const t=h("input",{maxlength:"120",placeholder:"Başlık"}),b=h("textarea",{rows:"8",maxlength:"5000",placeholder:"Deneyimini, zorlandıklarını ya da işe yarayan yöntemleri anlat…"}),c=h("select",{},Object.keys(CATS).map(x=>h("option",x)));
+  m.append(h("div",{class:"card"},h("h2","Deneyimini paylaş ✍️"),h("label","Kategori"),c,h("label","Başlık"),t,h("label","Deneyimin"),b,
+    h("p",{class:"meta"},S.profile.consentPosts?"Araştırma izni verdiğin için bu paylaşım anonim olarak akademik analizlere dahil edilebilir.":"Araştırma izni vermediğin için bu paylaşım analize dahil edilmez."),
+    h("button",{class:"p",onclick:async()=>{const ti=t.value.trim(),bo=b.value.trim();if(!ti||!bo)return alert("Başlık ve metin gerekli.");const p={title:ti,body:bo,cat:c.value,author:S.profile.nick,uid:S.uid,consent:!!S.profile.consentPosts,ts:Date.now()};if(S.demo){p.id="x"+p.ts;S.posts.unshift(p)}else await S.db.collection("posts").add(p);S.tab="feed";render()}},"Yayınla")));
+}
+
+/* ---------- Profil ---------- */
+function vProfile(m){
+  const p=S.profile||{};
+  const f=(l,el)=>[h("label",l),el];
+  const nick=h("input",{maxlength:"24",value:p.nick||(S.auth&&S.auth.username)||"",placeholder:"Herkese görünen takma ad"});
+  const name=h("input",{maxlength:"60",value:"",placeholder:"İsteğe bağlı; yalnızca araştırma ekibine, izin verirsen"});
+  const role=h("select",{},["Nöroçeşitlilik gösteren birey","Ebeveyn","Akademisyen / araştırmacı","Üniversite temsilcisi","Yönetici"].map(x=>h("option",{selected:p.role===x?"":null},x)));
+  const age=h("select",{},["Belirtmek istemiyorum","13–17","18–24","25–34","35–49","50+"].map(x=>h("option",{selected:p.age===x?"":null},x)));
+  const city=h("input",{maxlength:"40",value:p.city||"",placeholder:"Şehir (isteğe bağlı)"});
+  const dx=h("select",{},["Belirtmek istemiyorum","DEHB","Anksiyete","DEHB + Anksiyete","Tanı sürecindeyim","Diğer"].map(x=>h("option",{selected:p.dx===x?"":null},x)));
+  const edu=h("select",{},["Belirtmek istemiyorum","Lise","Üniversite","Mezun","Çalışıyorum"].map(x=>h("option",{selected:p.edu===x?"":null},x)));
+  const bio=h("textarea",{rows:"3",maxlength:"300",placeholder:"Kendini kısaca tanıt"});bio.value=p.bio||"";
+  const ints=h("input",{maxlength:"100",value:p.interests||"",placeholder:"Örn: müzik, resim, kodlama"});
+  const ck=(v,txt)=>{const i=h("input",{type:"checkbox"});i.checked=!!v;return[i,h("label",{class:"chk"},i,txt)]};
+  const [sI,sL]=ck(p.searchable!==false,"Hesabım arama sonuçlarında görünsün (takma ad, rol, şehir, tanıtım).");
+  const [c1,c1L]=ck(p.consentPosts,"Paylaşımlarım ve yorumlarım, kimliğim belirtilmeden üniversite araştırmalarında analiz edilebilir.");
+  const [c2,c2L]=ck(p.consentSurvey,"Yaş aralığı, tanı durumu, eğitim durumu ve şehir bilgilerim anonim ve toplu istatistik olarak kullanılabilir.");
+  const [c3,c3L]=ck(p.consentContact,"Araştırma ekibi, takma adım üzerinden benimle araştırma daveti için iletişime geçebilir.");
+  m.append(h("div",{class:"card"},h("h2",S.profile?"Profilim":"Profil oluştur 🌟"),
+    ...f("Takma ad *",nick),...f("Ben…",role),...f("Yaş aralığı",age),...f("Şehir",city),...f("Tanı durumu (isteğe bağlı)",dx),...f("Eğitim durumu",edu),...f("Hakkımda",bio),...f("İlgi alanları",ints),sL,
+    h("div",{class:"consent"},h("h3","🔒 Verilerin nasıl kullanılacak? (İzin)"),
+      h("p",{class:"meta"},"Bu proje Pamukkale Üniversitesi iş birliğiyle yürütülen bir araştırmanın parçasıdır. Aşağıdaki izinlerin hiçbiri zorunlu değildir; hiçbirini vermesen de platformu tam kullanabilirsin. Verilerin yalnızca bilimsel analiz için, kimliğin belirtilmeden kullanılır; gerçek adın ve iletişim bilgilerin araştırma sonuçlarında yer almaz. İzinlerini istediğin zaman bu sayfadan değiştirebilir veya geri alabilirsin."),
+      c1L,c2L,c3L,
+      ...f("Gerçek ad (isteğe bağlı, yalnızca iletişim izni verdiysen kullanılır)",name)),
+    h("button",{class:"p",onclick:()=>{const nk=nick.value.trim();if(nk.length<3)return alert("Takma ad en az 3 karakter olmalı.");
+      if(S.profiles.some(x=>x.nick===nk&&x.id!==S.uid))return alert("Bu takma ad kullanımda.");
+      const pub={nick:nk,role:role.value,city:city.value.trim(),bio:bio.value.trim(),interests:ints.value.trim(),searchable:sI.checked,age:age.value,dx:dx.value,edu:edu.value,consentPosts:c1.checked,consentSurvey:c2.checked,consentContact:c3.checked,ts:p.ts||Date.now()};
+      if(S.demo){S.profile=pub;S.profiles=[pub];return render()}
+      if(PRIV.includes(pub.role))S.db.doc("requests/"+S.uid).set({nick:nk,role:pub.role,ts:Date.now()});
+      const pr={...pub};delete pr.age;delete pr.dx;delete pr.edu;
+      Promise.all([S.db.doc("profiles/"+S.uid).set(pr),S.db.doc("data/users/"+S.cid+"/research_"+S.uid).set({nick:nk,age:age.value,dx:dx.value,edu:edu.value,city:city.value.trim(),name:c3.checked?name.value.trim():"",consentPosts:c1.checked,consentSurvey:c2.checked,consentContact:c3.checked,ts:Date.now()})]).then(()=>{S.profile={...pub};S.tab="feed";render()}).catch(()=>alert("Kaydedilemedi, tekrar dene."))}},"Kaydet")));
+}
+
+/* ---------- Araştırma + grafikler ---------- */
+const NS="http://www.w3.org/2000/svg";
+function sv(t,a={},...k){const e=document.createElementNS(NS,t);for(const[x,v]of Object.entries(a))e.setAttribute(x,v);for(const c of k)e.append(c.nodeType?c:document.createTextNode(c));return e}
+function chart(type,labels,values,unit){
+  const W=520,H=300,svg=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",role:"img"});
+  const mx=unit==="kişi"?Math.max(4,...values):Math.max(...values,1),n=values.length;
+  if(type==="pie"||type==="donut"){
+    const tot=values.reduce((a,b)=>a+b,0)||1;let a0=-Math.PI/2;const cx=150,cy=150,r=110;
+    values.forEach((v,i)=>{const a1=a0+v/tot*2*Math.PI,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+      svg.append(sv("path",{d:`M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}Z`,fill:PAL[i%PAL.length]}));a0=a1;
+      svg.append(sv("rect",{x:290,y:30+i*26,width:14,height:14,rx:3,fill:PAL[i%PAL.length]}),sv("text",{x:312,y:42+i*26},labels[i]+": "+v+" "+unit+" (%"+Math.round(v/tot*100)+")"))});
+    if(type==="donut")svg.append(sv("circle",{cx,cy,r:55,fill:"var(--surf)"}));
+    return svg}
+  const L=40,B=250,T=20,bw=(W-L-10)/n;
+  for(let i=0;i<=4;i++){const y=B-(B-T)*i/4;svg.append(sv("line",{x1:L,x2:W-10,y1:y,y2:y,stroke:"var(--line)"}),sv("text",{x:L-6,y:y+4,"text-anchor":"end"},Math.round(mx*i/4*10)/10))}
+  const pts=[];
+  values.forEach((v,i)=>{const hgt=(B-T)*v/mx,x=L+i*bw+bw/2,y=B-hgt;
+    if(type==="bar")svg.append(sv("rect",{x:L+i*bw+bw*.15,y,width:bw*.7,height:hgt,rx:6,fill:PAL[i%PAL.length]}));
+    pts.push([x,y]);svg.append(sv("text",{x,y:B+16,"text-anchor":"middle"},labels[i].length>14?labels[i].slice(0,13)+"…":labels[i]),sv("text",{x,y:y-6,"text-anchor":"middle"},v))});
+  if(type==="line"){svg.append(sv("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:PAL[0],"stroke-width":3}));pts.forEach(p=>svg.append(sv("circle",{cx:p[0],cy:p[1],r:5,fill:PAL[6]})))}
+  return svg}
+
+function vResearch(m){
+  m.append(h("div",{class:"hero"},h("h1","Araştırma bulguları 📊"),h("p","Anlaşmalı üniversitelerin anonim analiz sonuçları. Çalışmayı ve grafik türünü sen seç.")));
+  const cn=S.posts.filter(p=>p.consent).length;
+  m.append(h("div",{class:"card",style:"--cc:var(--c4)"},h("b",String(cn)+" "),"paylaşım, sahibinin izniyle anonim araştırmaya katkı veriyor."));
+  if(!S.studies.length)m.append(h("p",{class:"meta"},"Henüz yayınlanmış bir araştırma sonucu yok."));
+  else{
+    const st=S.studies.find(s=>s.id===S.study)||S.studies[0];
+    const ss=h("select",{onchange:e=>{S.study=e.target.value;render()}},S.studies.map(s=>h("option",{value:s.id,selected:s.id===st.id?"":null},s.title+" – "+s.uni)));
+    const ts=h("div",{class:"chips"},[["bar","Çubuk"],["line","Çizgi"],["pie","Pasta"],["donut","Halka"]].map(([k,l])=>h("button",{class:"g"+(S.ctype===k?" on":""),onclick:()=>{S.ctype=k;render()}},l)));
+    m.append(h("div",{class:"card plain"},h("label","Araştırma seç"),ss,h("label","Grafik türü"),ts,h("h2",st.title),h("div",{class:"meta"},st.uni),h("p",{class:"body"},st.summary||""),h("div",{class:"chartbox"},chart(S.ctype,st.labels||[],st.values||[],st.unit||"")),st.note?h("p",{class:"meta"},st.note):null,
+      S.admin&&!S.demo?h("button",{class:"g",onclick:()=>{if(confirm("Bu araştırma silinsin mi?"))S.db.doc("studies/"+st.id).delete()}},"Bu araştırmayı sil"):null));
+  }
+  if(S.admin&&!S.demo){approvalPanel(m);adminForm(m)}
+}
+function approvalPanel(m){
+  const l=S.requests.filter(r=>!approved(r.id));
+  m.append(h("div",{class:"card",style:"--cc:var(--c2)"},h("h3","🔐 Onay bekleyen üniversite / yönetici hesapları"),
+    !l.length?h("p",{class:"meta"},"Bekleyen talep yok."):null,
+    ...l.map(r=>h("div",{class:"row",style:"margin:8px 0"},h("span",r.nick+" – "+r.role),h("button",{class:"g",onclick:()=>S.db.doc("approvals/"+r.id).set({role:r.role,ts:Date.now()})},"Onayla"),h("button",{class:"g",onclick:()=>S.db.doc("requests/"+r.id).delete()},"Reddet")))));
+}
+function adminForm(m){
+  const t=h("input",{placeholder:"Araştırma başlığı"}),u=h("input",{placeholder:"Üniversite / kurum"}),s=h("textarea",{rows:"3",placeholder:"Kısa özet ve yöntem"}),un=h("input",{placeholder:"Birim (örn: %, puan, saat)"}),d=h("textarea",{rows:"5",placeholder:"Her satıra bir veri: etiket: değer\nÖrn:\nBaşlangıç: 60\n8. hafta: 39"});
+  m.append(h("div",{class:"card",style:"--cc:var(--c3)"},h("h3","➕ Araştırma sonucu ekle (yalnızca yönetici)"),t,u,s,un,d,h("button",{class:"p",onclick:()=>{const rows=d.value.split("\n").map(x=>x.split(":")).filter(x=>x.length>=2&&!isNaN(parseFloat(x[x.length-1])));
+    if(!t.value.trim()||rows.length<2)return alert("Başlık ve en az 2 geçerli veri satırı gerekli.");
+    S.db.collection("studies").add({title:t.value.trim(),uni:u.value.trim(),summary:s.value.trim(),unit:un.value.trim(),labels:rows.map(x=>x.slice(0,-1).join(":").trim()),values:rows.map(x=>parseFloat(x[x.length-1])),ts:Date.now()}).then(()=>{t.value=u.value=s.value=un.value=d.value=""})}},"Yayınla")));
+}
+/* ---------- Giriş / kayıt ---------- */
+function logoSvg(a,b,c,z){return '<svg width="'+z*1.25+'" height="'+z+'" viewBox="0 0 64 52" style="vertical-align:-6px"><circle cx="20" cy="11" r="8" fill="'+a+'"/><circle cx="44" cy="11" r="8" fill="'+b+'"/><path d="M8 50V31a12 12 0 0 1 12-12a12 12 0 0 1 12 12v19z" fill="'+a+'"/><path d="M32 50V31a12 12 0 0 1 12-12a12 12 0 0 1 12 12v19z" fill="'+b+'"/><path d="M25 33q7 7 14 0" stroke="'+c+'" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'}
+function brand(w){const e=h("div",{class:"logo",style:w?"color:#fff;font-size:28px":""});e.innerHTML=(w?logoSvg("#fff","#ffe3a3","#ffd166",34):logoSvg("#ff8a65","#14a098","#f5b82e",26))+" Yanyana";return e}
+const enc=new TextEncoder(),b64=u=>btoa(String.fromCharCode(...u)),unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,256)))}
+function pwScore(p){let n=0;if(p.length>=8)n++;if(p.length>=12)n++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))n++;if(/\d/.test(p))n++;if(/[^A-Za-z0-9]/.test(p))n++;return n}
+function vAuth(){
+  const m=$("#main");m.replaceChildren();$("#nav").replaceChildren();$("#badge").textContent="";$("#out").style.display="none";$("#online").style.display="none";
+  if(S.auth===undefined)return m.append(h("p",{class:"meta"},"Yükleniyor…"));
+  let mode=S.accts.length?"in":"up",reuse=null;
+  const side=h("div",{class:"aside"},brand(true),h("h2",{style:"color:#fff;margin-top:18px"},"Anlaşıldığını hissettiğin yer"),h("p","DEHB, anksiyete ve nöroçeşitlilik yolculuğunda akranlarınla deneyim paylaş."),h("ul",{},["Takma adla güvenli paylaşım","Destekleyici akran topluluğu","Bilimsel araştırmaya gönüllü katkı"].map(x=>h("li",x))));
+  const box=h("div",{class:"form"});m.append(h("div",{class:"auth"},side,box));
+  const enter=a=>{S.auth=a;S.uid=a.aid;S.profile=S.profiles.find(p=>p.id===S.uid)||null;S.authed=true;S.tab=S.profile?"home":"profile";render()};
+  const draw=()=>{box.replaceChildren();
+    const err=h("div",{class:"err"});
+    box.append(h("div",{class:"tabs"},h("button",{class:"g"+(mode==="in"?" on":""),onclick:()=>{reuse=null;mode="in";draw()}},"Giriş yap"),h("button",{class:"g"+(mode==="up"?" on":""),onclick:()=>{reuse=null;mode="up";draw()}},"Kayıt ol")));
+    if(mode==="in"&&!S.accts.length)box.append(h("h2","Kayıtlı hesap bulunamadı"),h("p",{class:"meta"},"Yeni bir hesap oluşturabilirsin."),h("button",{class:"p",style:"width:100%",onclick:()=>{mode="up";draw()}},"Hesap oluştur"));
+    else if(mode==="in"){
+      const sel=h("input",{placeholder:"Kullanıcı adı",autocomplete:"username",maxlength:"24"}),pw=h("input",{type:"password",placeholder:"Şifre",autocomplete:"current-password"});
+      const go=async()=>{err.textContent="";const a=S.accts.find(x=>x.username.toLowerCase()===sel.value.trim().toLowerCase());if(a&&await hashPw(pw.value,unb(a.salt))===a.hash)enter(a);else{err.textContent="Kullanıcı adı veya şifre hatalı.";pw.value=""}};
+      pw.onkeydown=sel.onkeydown=e=>{if(e.key==="Enter")go()};
+      box.append(h("h2","Tekrar hoş geldin 👋"),h("label","Kullanıcı adı"),sel,h("label","Şifre"),pw,err,h("button",{class:"p",style:"width:100%",onclick:go},"Giriş yap"),
+        h("p",{class:"meta",style:"margin-top:14px"},"Şifreni mi unuttun? ",h("a",{href:"#",onclick:e=>{e.preventDefault();if(confirm("Bu hesap için yeni şifre belirleyeceksin. Profilin ve paylaşımların silinmez. Devam edilsin mi?")){reuse=S.accts.find(x=>x.username.toLowerCase()===sel.value.trim().toLowerCase());if(!reuse)return alert("Önce kullanıcı adını yaz.");mode="up";draw()}}},"Yeni şifre belirle")));
+    }else{
+      const u=h("input",{maxlength:"24",placeholder:"Kullanıcı adı",value:reuse?reuse.username:"",readonly:reuse?"":null,autocomplete:"username"}),pw=h("input",{type:"password",placeholder:"En az 8 karakter",autocomplete:"new-password"}),pw2=h("input",{type:"password",placeholder:"Şifreyi tekrar yaz",autocomplete:"new-password"});
+      const bar=h("i",{style:"width:0"}),mt=h("div",{class:"meter",style:"display:none"},bar),lab=h("div",{class:"meta",style:"margin:-6px 0 10px"});
+      pw.oninput=()=>{const n=pwScore(pw.value);mt.style.display=pw.value?"":"none";bar.style.width=n*20+"%";bar.style.background=["#d6455d","#d6455d","#f5b82e","#6cc48b","#14a098","#14a098"][n];lab.textContent=pw.value?["Çok zayıf","Zayıf","Orta","İyi","Güçlü","Çok güçlü"][n]:""};
+      const sh=h("input",{type:"checkbox",onchange:()=>{pw.type=pw2.type=sh.checked?"text":"password"}}),tk=h("input",{type:"checkbox"});
+      const go=async()=>{err.textContent="";const un=u.value.trim();
+        if(!/^[A-Za-z0-9_]{3,24}$/.test(un))return err.textContent="Kullanıcı adı 3–24 karakter; harf, rakam ve _ kullan.";
+        if(!reuse&&S.accts.some(x=>x.username.toLowerCase()===un.toLowerCase()))return err.textContent="Bu kullanıcı adı zaten kayıtlı; giriş yapabilirsin.";
+        if(pw.value.length<8||pwScore(pw.value)<3)return err.textContent="Şifre en az 8 karakter olmalı; büyük/küçük harf ve rakam içermeli.";
+        if(pw.value!==pw2.value)return err.textContent="Şifreler eşleşmiyor.";
+        if(!tk.checked)return err.textContent="Devam etmek için koşulları kabul etmelisin.";
+        const salt=crypto.getRandomValues(new Uint8Array(16));
+        const d={username:un,salt:b64(salt),hash:await hashPw(pw.value,salt),aid:reuse?reuse.aid:(S.accts.length?S.cid+"."+hh(un.toLowerCase()):S.cid),ts:Date.now()};
+        try{if(S.db)await S.db.doc("data/users/"+S.cid+"/acct_"+un.toLowerCase()).set(d)}catch(e){return err.textContent="Kaydedilemedi: "+((e&&e.message)||e)}
+        S.accts=S.accts.filter(x=>x.username!==un);S.accts.push(d);enter(d)};
+      box.append(h("h2",reuse?"Yeni şifre belirle 🔑":"Hesap oluştur ✨"),h("p",{class:"meta"},"Birkaç saniye sürer. Gerçek adını yazman gerekmez."),h("label","Kullanıcı adı"),u,h("label","Şifre"),pw,mt,lab,h("label","Şifre tekrar"),pw2,
+        h("label",{class:"chk"},sh,"Şifreyi göster"),h("label",{class:"chk"},tk,"Kullanım koşullarını ve kişisel verilerin işlenmesine ilişkin aydınlatma metnini okudum, kabul ediyorum."),err,h("button",{class:"p",style:"width:100%",onclick:go},reuse?"Şifreyi güncelle":"Kayıt ol"));
+    }};
+  draw();
+}
+
+/* ---------- Ana sayfa ---------- */
+const EMO={"DEHB":"⚡","Anksiyete":"🌊","Sınav & Ders":"📚","Ebeveyn Deneyimi":"👪","Uyku & Günlük Yaşam":"🌙","Genel":"💬"};
+function vHome(m){
+  m.append(h("div",{class:"big"},h("h1","Yalnız değilsin 💛"),h("p","Nöroçeşitlilik yolculuğunda deneyimlerini paylaş, akranlarından destek al ve bilime katkı ver."),h("button",{onclick:()=>{S.tab="new";render()}},"Deneyim paylaş"),h("button",{onclick:()=>{S.tab="surveys";render()}},"Anketlere katıl")));
+  const st=[["Üye",S.profiles.length,"--c1"],["Paylaşım",S.posts.length,"--c2"],["Anket",S.surveys.length,"--c4"],["Araştırma",S.studies.length,"--c5"]].filter(x=>x[1]>0);
+  if(st.length)m.append(h("div",{class:"grid",style:"margin-bottom:16px"},st.map(([l,v,c])=>h("div",{class:"stat",style:"--cc:var("+c+")"},h("b",String(v)),l))));
+  m.append(h("h2",{style:"margin:6px 0 10px"},"Konulara göz at"),h("div",{class:"grid",style:"margin-bottom:16px"},Object.keys(CATS).map(c=>h("div",{class:"tile",style:"--cc:"+cv(c),onclick:()=>{S.cat=c;S.tab="feed";render()}},(EMO[c]||"")+" "+c))));
+  m.append(h("div",{class:"grid"},[["🔒","Güvenli paylaşım","Takma adla yaz; hangi verinin kullanılacağına sen karar ver.","--c5"],["🤝","Akran desteği","Benzer deneyimleri yaşayanlardan pratik yöntemler öğren.","--c1"],["🔬","Bilime katkı","Anketlere katıl, anonim verilerinle araştırmaları destekle.","--c2"]].map(([e,t,d,c])=>h("div",{class:"card",style:"--cc:var("+c+")"},h("h3",e+" "+t),h("p",{class:"meta"},d)))));
+}
+
+/* ---------- Anketler ---------- */
+const hh=t=>{let x=5381;for(const c of t)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+function isOff(){return S.admin||!!(S.profile&&PRIV.includes(S.profile.role)&&approved(S.uid))}
+const rid=sv=>sv.id+"_"+hh(S.uid+sv.id),answered=sv=>S.responses.some(r=>r.id===rid(sv));
+function vSurveys(m){
+  if(S.svView==="new")return surveyForm(m);
+  if(S.sv){const sv=S.surveys.find(x=>x.id===S.sv);if(sv)return vSurvey(m,sv);S.sv=null}
+  m.append(h("div",{class:"hero"},h("h1","Anketler 📝"),h("p","Resmî araştırma anketleri ve topluluk anketleri. Yanıtların anonim toplanır."),
+    h("div",{class:"row",style:"margin-top:12px"},S.profile?h("button",{class:"p",onclick:()=>{S.svView="new";render()}},"+ Anket oluştur"):h("button",{class:"p",onclick:()=>{S.tab="profile";render()}},"Anket açmak için profil oluştur"))));
+  m.append(h("div",{class:"chips"},[["all","Tümü"],["off","🏛️ Resmî"],["com","👥 Topluluk"],["todo","Yanıtlamadıklarım"]].map(([k,l])=>h("button",{class:"g"+(S.sf===k?" on":""),onclick:()=>{S.sf=k;render()}},l))));
+  const l=S.surveys.filter(x=>S.sf==="all"||(S.sf==="off"&&x.off)||(S.sf==="com"&&!x.off)||(S.sf==="todo"&&!answered(x)));
+  if(!l.length)return m.append(h("p",{class:"meta"},S.surveys.length?"Bu filtrede anket yok.":"Henüz anket yok."));
+  l.forEach(x=>{const n=S.responses.filter(r=>r.sid===x.id).length,d=answered(x);
+    m.append(h("div",{class:"card",style:"--cc:var("+(x.off?"--c2":"--c4")+")"},h("div",{class:"meta"},h("span",{class:"tag"},x.off?"🏛️ Resmî":"👥 Topluluk"),x.author+" · "+ago(x.ts)),h("h3",{style:"margin-top:8px"},x.title),x.desc?h("p",{class:"meta"},x.desc):null,h("div",{class:"meta",style:"margin-bottom:10px"},x.qs.length+" soru · "+n+" yanıt"+(d?" · ✅ Yanıtladın":"")),h("button",{class:d?"g":"p",onclick:()=>{S.sv=x.id;S.svTab="ans";render()}},d?"Görüntüle":"Ankete katıl")))});
+}
+function surveyForm(m){
+  m.append(h("div",{class:"bk"},h("button",{class:"g",onclick:()=>{S.svView=null;render()}},"← Vazgeç")));
+  const t=h("input",{maxlength:"120",placeholder:"Örn: Uyku düzeni ve sınav kaygısı"}),d=h("input",{maxlength:"200",placeholder:"Anketin amacı (isteğe bağlı)"}),qb=h("div");
+  const add=()=>{const n=qb.children.length+1,q=h("input",{placeholder:"Soru metni",maxlength:"200"}),k=h("select",{},[["scale","1–5 ölçek"],["choice","Çoktan seçmeli"],["text","Açık uçlu yanıt"]].map(([v,l])=>h("option",{value:v},l))),o=h("input",{placeholder:"Seçenekleri virgülle ayır: Evet, Hayır, Bazen",style:"display:none"});
+    k.onchange=()=>o.style.display=k.value==="choice"?"":"none";
+    const c=h("div",{class:"card plain"},h("div",{class:"meta"},"Soru "+n),q,k,o);qb.append(c)};
+  add();
+  m.append(h("div",{class:"card",style:"--cc:var(--c3)"},h("h2","Yeni anket oluştur"),h("p",{class:"meta"},isOff()?"Onaylı hesabınla açtığın anket “Resmî” olarak işaretlenir.":"Açtığın anket “Topluluk anketi” olarak yayınlanır; onaylı üniversite ve yöneticiler sonuçları araştırma verisi olarak kullanabilir."),h("label","Başlık"),t,h("label","Açıklama"),d),qb,
+    h("div",{class:"row"},h("button",{class:"g",onclick:()=>{if(qb.children.length<10)add()}},"+ Soru ekle"),h("button",{class:"p",onclick:async e=>{
+      const qs=[...qb.children].map(c=>{const[,q,k,o]=c.children;return{t:q.value.trim(),k:k.value,o:o.value.split(",").map(x=>x.trim()).filter(Boolean)}}).filter(q=>q.t);
+      if(!t.value.trim())return alert("Anket başlığı gerekli.");
+      if(!qs.length)return alert("En az bir soru ekle.");
+      if(qs.some(q=>q.k==="choice"&&q.o.length<2))return alert("Çoktan seçmeli sorularda en az 2 seçenek gerekli.");
+      if(S.demo)return alert("Önizleme modunda kaydedilmez.");
+      const b=e.target;b.disabled=true;
+      try{await S.db.collection("surveys").add({title:t.value.trim(),desc:d.value.trim(),qs,author:S.profile.nick,uid:S.uid,off:isOff(),ts:Date.now()});S.svView=null;S.sf="all";render()}catch(x){b.disabled=false;alert("Anket kaydedilemedi: "+((x&&x.message)||x))}}},"Anketi yayınla")));
+}
+function vSurvey(m,sv){
+  const id=rid(sv),rs=S.responses.filter(r=>r.sid===sv.id),done=answered(sv),off=isOff();
+  m.append(h("div",{class:"bk"},h("button",{class:"g",onclick:()=>{S.sv=null;render()}},"← Anketlere dön"),off?h("button",{class:"g"+(S.svTab==="ans"?" on":""),onclick:()=>{S.svTab="ans";render()}},"Yanıtla"):null,off?h("button",{class:"g"+(S.svTab==="res"?" on":""),onclick:()=>{S.svTab="res";render()}},"📈 Sonuçlar ("+rs.length+")"):null));
+  m.append(h("div",{class:"card",style:"--cc:var("+(sv.off?"--c2":"--c4")+")"},h("span",{class:"tag"},sv.off?"🏛️ Resmî":"👥 Topluluk"),h("h2",{style:"margin-top:8px"},sv.title),sv.desc?h("p",{class:"meta"},sv.desc):null,h("div",{class:"meta"},sv.qs.length+" soru · "+rs.length+" yanıt · "+sv.author)));
+  if(off&&S.svTab==="res")resultsView(m,sv,rs);
+  else if(done)m.append(h("div",{class:"card",style:"--cc:var(--c5)"},h("h3","✅ Teşekkürler, yanıtın kaydedildi!"),h("p",{class:"meta"},off?"Sonuçları üstteki “Sonuçlar” sekmesinde görebilirsin.":"Ayrıntılı sonuçları yalnızca onaylı üniversite ve yöneticiler görür.")));
+  else if(!S.profile)needProfile(m);
+  else{
+    const A=S.ans[sv.id]=S.ans[sv.id]||sv.qs.map(()=>"");
+    sv.qs.forEach((q,i)=>{const c=h("div",{class:"card plain"},h("div",{class:"meta"},"Soru "+(i+1)+" / "+sv.qs.length),h("h3",q.t));
+      if(q.k==="text"){const t=h("textarea",{rows:"3",maxlength:"1000",placeholder:"Yanıtını yaz…"});t.value=A[i];t.oninput=()=>A[i]=t.value;c.append(t)}
+      else{const op=q.k==="scale"?["1","2","3","4","5"]:q.o,row=h("div",{class:"opts"});
+        op.forEach(o=>{const b=h("button",{class:"g opt"+(String(A[i])===o?" on":""),onclick:()=>{A[i]=o;[...row.children].forEach(x=>x.classList.toggle("on",x===b))}},o);row.append(b)});c.append(row);
+        if(q.k==="scale")c.append(h("div",{class:"meta",style:"margin-top:6px"},"1 = en düşük · 5 = en yüksek"))}
+      m.append(c)});
+    const btn=h("button",{class:"p",onclick:async()=>{
+      const a=A.map((x,i)=>sv.qs[i].k==="scale"?(+x||0):String(x||"").trim());
+      if(!a.some(x=>x))return alert("En az bir soruyu yanıtla.");
+      if(S.demo)return alert("Önizleme modunda kaydedilmez.");
+      btn.disabled=true;
+      try{await S.db.doc("responses/"+id).set({sid:sv.id,a,ts:Date.now()});delete S.ans[sv.id];S.responses.push({id,sid:sv.id,a,ts:Date.now()});render()}catch(e){btn.disabled=false;alert("Yanıt kaydedilemedi: "+((e&&e.message)||e))}}},"Yanıtı gönder");
+    m.append(btn);
+  }
+  if(!S.demo&&(S.admin||sv.uid===S.uid))m.append(h("div",{style:"margin-top:16px"},h("button",{class:"g",onclick:async()=>{if(confirm("Anket silinsin mi?")){await S.db.doc("surveys/"+sv.id).delete();S.sv=null;render()}}},"Anketi sil")));
+}
+function resultsView(m,sv,rs){
+  if(!rs.length)return m.append(h("div",{class:"card plain"},"Henüz yanıt yok."));
+  sv.qs.forEach((q,i)=>{const c=h("div",{class:"card plain"},h("div",{class:"meta"},"Soru "+(i+1)),h("h3",q.t));
+    if(q.k==="text"){const v=rs.map(r=>r.a[i]).filter(Boolean);c.append(h("div",{class:"meta"},v.length+" yanıt"),...v.map(x=>h("div",{class:"cm"},String(x))))}
+    else{const lb=q.k==="scale"?["1","2","3","4","5"]:q.o,ct=lb.map(l=>rs.filter(r=>String(r.a[i])===l).length);c.append(h("div",{class:"chartbox"},chart("bar",lb,ct,"kişi")));
+      if(q.k==="scale"){const v=rs.map(r=>+r.a[i]).filter(x=>x>0);if(v.length)c.append(h("p",{class:"meta"},"Ortalama: "+(v.reduce((x,y)=>x+y,0)/v.length).toFixed(2)+" · "+v.length+" yanıt"))}}
+    m.append(c)});
+  const csv=[["Yanıt no",...sv.qs.map(q=>q.t)],...rs.map((r,n)=>[n+1,...sv.qs.map((q,i)=>r.a[i]||"")])].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const ta=h("textarea",{rows:"6",readonly:"",style:"display:none"});ta.value=csv;
+  m.append(h("div",{class:"card plain"},h("h3","Veriyi dışa aktar"),h("p",{class:"meta"},"Anonim yanıtlar CSV biçiminde; kopyalayıp Excel’e yapıştırabilirsin."),h("button",{class:"g",onclick:()=>{ta.style.display="";ta.select();try{navigator.clipboard.writeText(csv)}catch(e){}}},"CSV göster / kopyala"),ta));
+}
+
+$("#lg").innerHTML=logoSvg("#ff8a65","#14a098","#f5b82e",26)+" Yanyana";
+init();
+</script>
+</body>
+</html>
